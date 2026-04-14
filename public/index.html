@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WhatsApp Pair Code</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #0f0f13; color: white; font-family: sans-serif; text-align: center; padding-top: 50px; }
+        input { padding: 12px; width: 80%; border-radius: 5px; border: 1px solid #333; background: #1a1a20; color: white; }
+        button { background: #25d366; color: black; border: none; padding: 12px 20px; border-radius: 5px; font-weight: bold; margin-top: 15px; }
+        #code { font-size: 30px; color: #25d366; margin-top: 20px; font-weight: bold; letter-spacing: 3px; }
+    </style>
+</head>
+<body>
+    <h2>Session ID Generator</h2>
+    <input type="text" id="phone" placeholder="947xxxxxxxx">
+    <br><button onclick="getPair()">Get Code</button>
+    <div id="code"></div>
+    <script>
+        async function getPair() {
+            const p = document.getElementById('phone').value;
+            const c = document.getElementById('code');
+            c.innerText = "Generating...";
+            const res = await fetch('/pair?phone=' + p);
+            const data = await res.json();
+            c.innerText = data.code || "Error!";
+        }
+    </script>
+</body>
+</html>
